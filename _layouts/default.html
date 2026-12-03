@@ -2,6 +2,14 @@
 layout: compress
 ---
 {% assign page_title = page.title | default: site.title %}
+{% assign canonical_target = 'https://crimsonborn.com/tr/' %}
+{% if page.url contains '/skyrimse' %}
+  {% assign canonical_target = 'https://crimsonborn.com/tr/skyrim-se-modlist/' %}
+{% elsif page.url contains '/uskyrim' %}
+  {% assign canonical_target = 'https://crimsonborn.com/tr/ultimate-skyrim/' %}
+{% elsif page.url contains '/skyrimindir' %}
+  {% assign canonical_target = 'https://crimsonborn.com/tr/skyrim-modlama-rehberlerim/' %}
+{% endif %}
 {% capture meta_description %}
   {% if page.description %}
     {{ page.description }}
@@ -16,6 +24,8 @@ layout: compress
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="canonical" href="{{ canonical_target }}">
+  <meta http-equiv="refresh" content="0; url={{ canonical_target }}">
   <title>{% if page_title == site.title %}{{ site.title }}{% else %}{{ page_title }} | {{ site.title }}{% endif %}</title>
   <meta name="description" content="{{ meta_description | strip }}">
   <meta name="theme-color" content="#6f1225">
